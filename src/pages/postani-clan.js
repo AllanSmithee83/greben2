@@ -222,8 +222,8 @@ const PostaniClan = () => {
         <div className="card">
           <ul>
             <li>
-              Članarina za 2026. godinu iznosi <b>2.000 dinara za odrasle i
-              1.000 dinara za decu</b>.
+              Članarina za 2027. godinu iznosi <b>2.500 dinara, 
+              1.200 dinara za mlađe od 18 godina. Za nove članove (+300 dinara) za karticu</b>.
             </li>
             <li>
               Novi članovi plaćaju i <b>jednokratnu naknadu od 200 dinara</b>.
@@ -255,7 +255,7 @@ const PostaniClan = () => {
 
             <div className="payment-row">
               <div className="label">Svrha uplate</div>
-              <div className="value">Članarina za 2026 godinu</div>
+              <div className="value">Članarina za 2027 godinu</div>
             </div>
 
             <div className="payment-row">
@@ -278,7 +278,7 @@ const PostaniClan = () => {
             <div className="payment-row">
               <div className="label">Iznos</div>
               <div className="value">
-                2.000 (odrasli) / 1.000 (deca ispod 18)
+                2.500 (odrasli) / 1.200 (deca ispod 18)
               </div>
             </div>
 
