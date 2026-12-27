@@ -192,7 +192,7 @@ const PostaniClan = () => {
                 <h3>Pošaljite popunjen formular</h3>
                 <p>
                   Formular poslati na adresu:
-                  <strong> greben.pk@gmail.com</strong>
+                  <strong> uclanjenje.pk.greben@gmail.com</strong>
                 </p>
               </div>
             </div>
