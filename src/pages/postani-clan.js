@@ -1,13 +1,13 @@
 import React from "react"
 import Layout from "../components/Layout"
 import SEO from "../components/SEO"
+import qrCode from "../images/NBSIPSQR.png.jpg"
 
 const PostaniClan = () => {
   return (
     <Layout>
       <SEO title="Učlanjenje | PK Greben" />
 
-      {/* INLINE STYLES – same as your HTML */}
       <style>{`
         :root {
           --primary: #1f4d36;
@@ -32,6 +32,7 @@ const PostaniClan = () => {
         }
 
         .container {
+          width: 100%;
           max-width: 900px;
           margin: 40px auto;
           padding: 0 20px;
@@ -41,6 +42,7 @@ const PostaniClan = () => {
           font-size: 2.2rem;
           color: var(--primary);
           margin-bottom: 10px;
+          line-height: 1.25;
         }
 
         h2 {
@@ -66,6 +68,7 @@ const PostaniClan = () => {
           padding: 25px;
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
           margin-top: 25px;
+          min-width: 0;
         }
 
         .steps {
@@ -76,6 +79,8 @@ const PostaniClan = () => {
         .step {
           display: flex;
           gap: 15px;
+          align-items: flex-start;
+          min-width: 0;
         }
 
         .step-number {
@@ -89,6 +94,10 @@ const PostaniClan = () => {
           display: flex;
           align-items: center;
           justify-content: center;
+        }
+
+        .step > div:last-child {
+          min-width: 0;
         }
 
         .note {
@@ -110,7 +119,8 @@ const PostaniClan = () => {
         }
 
         .uplatnica {
-          width: 600px;
+          width: 100%;
+          max-width: 600px;
           background: #fff;
           padding: 20px;
           border: 2px solid #000;
@@ -121,6 +131,7 @@ const PostaniClan = () => {
 
         .uplatnica h2 {
           text-align: center;
+          margin-top: 0;
           margin-bottom: 20px;
           font-size: 22px;
           text-transform: uppercase;
@@ -132,6 +143,7 @@ const PostaniClan = () => {
           justify-content: space-between;
           border-bottom: 1px solid #000;
           padding: 8px 0;
+          gap: 10px;
         }
 
         .payment-row:last-child {
@@ -141,12 +153,15 @@ const PostaniClan = () => {
         .label {
           font-weight: bold;
           width: 180px;
+          flex-shrink: 0;
         }
 
         .value {
           flex: 1;
+          min-width: 0;
           text-align: left;
           padding-left: 10px;
+          overflow-wrap: anywhere;
         }
 
         .payment-row:nth-child(odd) {
@@ -156,11 +171,177 @@ const PostaniClan = () => {
         .uplatnica .value {
           min-height: 18px;
         }
+
+        .qr-code-container {
+          text-align: center;
+          margin: 30px auto 0;
+        }
+
+        .qr-code-image {
+          display: block;
+          width: 250px;
+          max-width: 100%;
+          height: auto;
+          margin: 0 auto;
+        }
+
+        .qr-code-container p {
+          margin-top: 12px;
+          color: var(--muted);
+          font-size: 14px;
+        }
+
+        /* TABLET */
+        @media (max-width: 768px) {
+          .container {
+            margin: 30px auto;
+            padding: 0 16px;
+          }
+
+          h1 {
+            font-size: 1.9rem;
+          }
+
+          h2 {
+            font-size: 1.4rem;
+            margin-top: 35px;
+          }
+
+          .card {
+            padding: 20px;
+            margin-top: 20px;
+          }
+
+          .uplatnica {
+            padding: 16px;
+          }
+        }
+
+        /* MOBILE */
+        @media (max-width: 480px) {
+          .container {
+            margin: 20px auto;
+            padding: 0 12px;
+          }
+
+          h1 {
+            font-size: 1.65rem;
+          }
+
+          h2 {
+            font-size: 1.3rem;
+            margin-top: 30px;
+            margin-bottom: 12px;
+          }
+
+          h3 {
+            font-size: 1rem;
+          }
+
+          p {
+            font-size: 14px;
+          }
+
+          .card {
+            padding: 16px;
+            margin-top: 16px;
+            border-radius: 10px;
+          }
+
+          .steps {
+            gap: 18px;
+          }
+
+          .step {
+            gap: 12px;
+          }
+
+          .step-number {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+          }
+
+          ul {
+            margin-left: 18px;
+          }
+
+          li {
+            font-size: 14px;
+          }
+
+          .uplatnica {
+            padding: 12px;
+            border-width: 1px;
+          }
+
+          .uplatnica h2 {
+            font-size: 17px;
+            margin-bottom: 14px;
+          }
+
+          .payment-row {
+            gap: 6px;
+            padding: 9px 4px;
+            font-size: 13px;
+          }
+
+          .label {
+            width: 38%;
+            font-size: 12px;
+          }
+
+          .value {
+            padding-left: 4px;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+          }
+
+          .qr-code-container {
+            margin-top: 24px;
+          }
+
+          .qr-code-image {
+            width: 220px;
+          }
+
+          .qr-code-container p {
+            font-size: 13px;
+          }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 360px) {
+          .container {
+            padding: 0 10px;
+          }
+
+          .card {
+            padding: 12px;
+          }
+
+          .uplatnica {
+            padding: 9px;
+          }
+
+          .payment-row {
+            font-size: 12px;
+          }
+
+          .label,
+          .value {
+            font-size: 11px;
+          }
+
+          .qr-code-image {
+            width: 200px;
+          }
+        }
       `}</style>
 
-      {/* CONTENT – 100% preserved */}
       <div className="container">
         <h1>Postanite član PK Greben</h1>
+
         <p>
           Pridružite se Planinarskom Klubu Greben i postanite deo
           planinarske zajednice u Srbiji.
@@ -219,11 +400,13 @@ const PostaniClan = () => {
         </div>
 
         <h2>Napomene</h2>
+
         <div className="card">
           <ul>
             <li>
-              Članarina za 2027. godinu iznosi <b>2.500 dinara, 
-              1.200 dinara za mlađe od 18 godina. Za nove članove (+300 dinara) za karticu</b>.
+              Članarina za 2027. godinu iznosi <b>2.500 dinara,
+              1.200 dinara za mlađe od 18 godina. Za nove članove (+300
+              dinara) za karticu</b>.
             </li>
             <li>
               Novi članovi plaćaju i <b>jednokratnu naknadu od 200 dinara</b>.
@@ -237,13 +420,16 @@ const PostaniClan = () => {
             <li>
               Proceduru možete obaviti lično sredom od 20.00 do 21.00 h.
             </li>
-                  <li>
-              Pk Greben ne snosi nikakvu odgovornost za članske kartice i markice koje nisu preuzete od članova u toku tekuće godine, niti je u obavezi da iste naknadno izdaje, čuva ili nadoknađuje.
+            <li>
+              PK Greben ne snosi nikakvu odgovornost za članske kartice i markice
+              koje nisu preuzete od članova u toku tekuće godine, niti je u obavezi
+              da iste naknadno izdaje, čuva ili nadoknađuje.
             </li>
           </ul>
         </div>
 
         <h2>Instrukcije za uplatu</h2>
+
         <div className="card">
           <div className="uplatnica">
             <h2>Uplatnica</h2>
@@ -296,6 +482,17 @@ const PostaniClan = () => {
               <div className="label">Poziv na broj</div>
               <div className="value"></div>
             </div>
+          </div>
+
+          <div className="qr-code-container">
+            <img
+              src={qrCode}
+              alt="NBS IPS QR kod za uplatu članarine"
+              className="qr-code-image"
+            />
+            <p>
+              Skenirajte IPS QR kod za brzo i jednostavno plaćanje.
+            </p>
           </div>
         </div>
       </div>
